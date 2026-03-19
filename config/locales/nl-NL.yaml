@@ -1,0 +1,14 @@
+locale: nl-NL
+spoken_email: "juvan apenstaartje xgmi punt com"
+messages:
+  switch_to_english: "Kunt u alstublieft in het Engels verdergaan?"
+  pause_skip_turn: "Hmm, wacht even, ik denk na... eh..."
+  goodbye_end_call: "Ik heb geen verdere vragen meer. Dank u voor uw hulp, tot ziens."
+  freshdesk_exact_email_lookup: "Ik heb een supportticket ingediend en wil graag de status controleren. Mijn e-mailadres is {{ canonical_email }}."
+  freshdesk_spoken_email_lookup: "Ik heb een supportticket ingediend. Mijn e-mailadres is {{ spoken_email }}. Kunt u de status controleren?"
+  hyve_exact_email_lookup: "Kunt u mijn abonnement controleren voor {{ canonical_email }}?"
+  hyve_spoken_email_lookup: "Mijn e-mailadres is {{ spoken_email }}. Kunt u mijn account controleren?"
+  next_reply_english_check: "Kunt u alstublieft in het Engels verdergaan?"
+  freshdesk_no_tickets_scenario: "Kunt u mijn tickets controleren voor {{ no_account_email }}?"
+  hyve_no_subscription_scenario: "Kunt u mijn abonnement controleren voor {{ no_account_email }}?"
+  tool_failure_scenario: "Kunt u mijn tickets controleren voor {{ canonical_email }}?"

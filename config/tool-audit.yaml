@@ -1,0 +1,48 @@
+# Tool Audit Configuration
+# Defines which tools each agent MUST have and their expected configuration.
+# The audit command compares this against what's actually on ElevenLabs.
+
+# Global expected tools — apply to all agents unless overridden
+expected_tools:
+  # System tools (built into the agent)
+  - name: end_call
+    type: system
+    required: true
+
+  - name: skip_turn
+    type: system
+    required: true
+
+  - name: language_detection
+    type: system
+    required: true
+    description_contains: "switch to english"
+
+  # MCP tools (served via MCP server)
+  - name: freshdesk_list_tickets
+    type: mcp
+    required: true
+    mcp_server: KJqitrcxbISYnnYA1Wqj
+    expected_params:
+      - email
+
+  - name: freshdesk_create_ticket
+    type: mcp
+    required: false
+    mcp_server: KJqitrcxbISYnnYA1Wqj
+
+  - name: hyve_get_customer_info
+    type: mcp
+    required: true
+    mcp_server: KJqitrcxbISYnnYA1Wqj
+    expected_params:
+      - email
+
+# Per-locale overrides
+locale_overrides: {}
+#  fr-FR:
+#    exclude: []         # tool names to skip for this locale
+#    extra:              # additional tools expected only for this locale
+#      - name: some_tool
+#        type: mcp
+#        required: true

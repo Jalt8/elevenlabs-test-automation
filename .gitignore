@@ -1,0 +1,12 @@
+.env
+state/
+output/
+e2e-output/
+__pycache__/
+*.pyc
+.venv/
+dist/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+*.log

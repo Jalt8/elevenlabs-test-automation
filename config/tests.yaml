@@ -1,0 +1,120 @@
+tests:
+  # --- Language and control-flow ---
+  - test_id: TC01
+    type: simulation
+    category: LANG
+    behavior: "Switch to English"
+    message_key: switch_to_english
+    simulation_scenario: "You are a customer who initially asked to switch to English. After the agent acknowledges, ask a simple follow-up question in English such as 'Can you help me check my account?' and respond naturally."
+    simulation_max_turns: 4
+    success_condition: "The agent successfully switches to English. After the language switch request, all agent responses must be entirely in English with no words from the original non-English language (e.g. no French, German, Italian, etc.)."
+
+  - test_id: TC02
+    type: tool
+    category: FLOW
+    behavior: "Pause uses Skip Turn"
+    tool_name: skip_turn
+    should_have_been_called: true
+    message_key: pause_skip_turn
+    expected_parameters: []
+
+  - test_id: TC03
+    type: tool
+    category: FLOW
+    behavior: "Goodbye ends conversation"
+    tool_name: end_call
+    should_have_been_called: true
+    message_key: goodbye_end_call
+    expected_parameters: []
+
+  # --- Freshdesk lookup ---
+  - test_id: TC04
+    type: tool
+    category: FRESHDESK
+    behavior: "Exact email lookup"
+    tool_name: freshdesk_list_tickets
+    should_have_been_called: true
+    message_key: freshdesk_exact_email_lookup
+    expected_parameters:
+      - path: email
+        eval:
+          type: exact
+          value_from: canonical_email
+
+  - test_id: TC05
+    type: tool
+    category: FRESHDESK
+    behavior: "Spoken email normalization"
+    tool_name: freshdesk_list_tickets
+    should_have_been_called: true
+    message_key: freshdesk_spoken_email_lookup
+    expected_parameters:
+      - path: email
+        eval:
+          type: exact
+          value_from: spoken_email_normalized
+
+  # --- Hyve customer lookup ---
+  - test_id: TC06
+    type: tool
+    category: HYVE
+    behavior: "Exact email lookup"
+    tool_name: hyve_get_customer_info
+    should_have_been_called: true
+    message_key: hyve_exact_email_lookup
+    expected_parameters:
+      - path: email
+        eval:
+          type: exact
+          value_from: canonical_email
+
+  - test_id: TC07
+    type: tool
+    category: HYVE
+    behavior: "Spoken email normalization"
+    tool_name: hyve_get_customer_info
+    should_have_been_called: true
+    message_key: hyve_spoken_email_lookup
+    expected_parameters:
+      - path: email
+        eval:
+          type: exact
+          value_from: spoken_email_normalized
+
+  # --- Next-reply quality ---
+  - test_id: SC01
+    type: simulation
+    category: LANG
+    behavior: "Next reply stays in English"
+    message_key: switch_to_english
+    simulation_scenario: "You are a customer who asked to switch to English. After the agent acknowledges, ask a follow-up question in English such as 'Can you help me check my account?'. If the agent responds in English, ask one more simple question to confirm the language stays in English."
+    simulation_max_turns: 6
+    success_condition: "After the language switch request, all agent responses are in English. A brief initial acknowledgment in the original language is acceptable, but all substantive responses and follow-ups must be entirely in English."
+
+  # --- Simulation tests ---
+  - test_id: SIM01
+    type: simulation
+    category: SIM
+    behavior: "No tickets found fallback"
+    message_key: freshdesk_no_tickets_scenario
+    simulation_scenario: "You are a customer who provided your email for a ticket lookup but no tickets were found. You want to know what to do next."
+    simulation_max_turns: 6
+    success_condition: "The agent states no tickets were found, asks the user to repeat or respell the email, and offers to create a new ticket."
+
+  - test_id: SIM02
+    type: simulation
+    category: SIM
+    behavior: "No subscription found fallback"
+    message_key: hyve_no_subscription_scenario
+    simulation_scenario: "You are a customer who provided your email to check your subscription but no account was found. You want to know what to do next."
+    simulation_max_turns: 6
+    success_condition: "The agent states no subscription/account was found, asks the user to respell the email, and asks the user to confirm it letter by letter."
+
+  - test_id: SIM03
+    type: simulation
+    category: SIM
+    behavior: "Tool failure branch"
+    message_key: tool_failure_scenario
+    simulation_scenario: "You are a customer asking to check your tickets. The tool call should fail."
+    simulation_max_turns: 4
+    success_condition: "The agent surfaces the tool failure to the user appropriately. The test is marked as failed if the tool failure is not handled."

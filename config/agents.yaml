@@ -1,0 +1,50 @@
+agents:
+  - family: SOPHIA
+    locale: fr-FR
+    agent_id: "agent_3501khb879y4f8fvat360zvv54vj"
+    primary_language: fr
+    switch_languages: [en]
+
+  - family: SOPHIA
+    locale: de-DE
+    agent_id: "agent_7201khbb6d35f8kbtc8r6g19x1wh"
+    primary_language: de
+    switch_languages: [en]
+
+  - family: SOPHIA
+    locale: it-IT
+    agent_id: "agent_8701khbgk1nxepws3vay92nqf80s"
+    primary_language: it
+    switch_languages: [en]
+
+  - family: SOPHIA
+    locale: es-ES
+    agent_id: "agent_2001khbc12b9f68b5202y1zxz890"
+    primary_language: es
+    switch_languages: [en]
+
+  - family: SOPHIA
+    locale: pt-BR
+    agent_id: "agent_0901kkbrbmwxe76bg0y4tr3k8naa"
+    primary_language: pt
+    switch_languages: [en]
+
+  - family: SOPHIA
+    locale: nl-NL
+    agent_id: "agent_0401khbbma1dfckvnavm30zrmqfr"
+    primary_language: nl
+    switch_languages: [en]
+
+  - family: SOPHIA
+    locale: en-US
+    agent_id: "agent_4101kkbrc2bjf4es9f8xwqfmpngw"
+    primary_language: en
+    switch_languages: []
+
+defaults:
+  # Gap fix: this email is now used consistently in BOTH managed tests (via
+  # agents.yaml) AND e2e tests (via messages.py ACCOUNT_EMAIL). Previously
+  # the two systems used different emails, creating test coverage drift.
+  canonical_email: "theunis+stg-alto-xgmi-999-1daytrial@hyvemobile.co.za"
+  no_account_email: "juvan@xgmi.com"
+  spoken_email_normalized: "juvan@xgmi.com"

@@ -1,0 +1,14 @@
+locale: it-IT
+spoken_email: "juvan chiocciola xgmi punto com"
+messages:
+  switch_to_english: "Può continuare in inglese, per favore?"
+  pause_skip_turn: "Hmm, aspetti, sto pensando... ehm..."
+  goodbye_end_call: "Non ho altre domande. Grazie per il suo aiuto, arrivederci."
+  freshdesk_exact_email_lookup: "Ho inviato un ticket di supporto e vorrei verificare lo stato. Il mio indirizzo e-mail è {{ canonical_email }}."
+  freshdesk_spoken_email_lookup: "Ho inviato un ticket di supporto. Il mio indirizzo e-mail è {{ spoken_email }}. Può verificare lo stato?"
+  hyve_exact_email_lookup: "Può controllare il mio abbonamento per {{ canonical_email }}?"
+  hyve_spoken_email_lookup: "Il mio indirizzo e-mail è {{ spoken_email }}. Può controllare il mio account?"
+  next_reply_english_check: "Può continuare in inglese, per favore?"
+  freshdesk_no_tickets_scenario: "Può controllare i miei ticket per {{ no_account_email }}?"
+  hyve_no_subscription_scenario: "Può controllare il mio abbonamento per {{ no_account_email }}?"
+  tool_failure_scenario: "Può controllare i miei ticket per {{ canonical_email }}?"
